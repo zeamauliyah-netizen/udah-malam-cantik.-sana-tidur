@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Udah Malam, Cantik. Sana Tidur!</title>
+<meta name="claude:search" content="Website romantis interaktif berbahasa Indonesia untuk mengingatkan seseorang agar tidur. Ada gombalan bertahap, langit malam berbintang, bulan, hati, bunga, dan musik lembut yang bisa dimatikan.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#07040f;--plum:#2a1250;--violet:#a77bff;--pink:#ffc1dc;--hot:#ff8fc4;--text:#fdf2f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:500;color:var(--text);background:var(--ink);overflow-x:hidden}
+#sky{position:fixed;inset:0;background:linear-gradient(180deg,var(--ink),#160a30 45%,var(--plum) 75%,#6b3577);overflow:hidden;pointer-events:none}
+#sky i{position:absolute;font-style:normal}
+.star{background:#fff;border-radius:50%;box-shadow:0 0 6px var(--pink);animation:twinkle ease-in-out infinite}
+.cloud{width:180px;height:44px;border-radius:99px;background:#c9a6ff;opacity:.16;filter:blur(5px);animation:drift linear infinite}
+.cloud:before{content:"";position:absolute;width:90px;height:80px;border-radius:50%;background:inherit;left:42px;top:-34px}
+.float{bottom:-40px;color:var(--hot);text-shadow:0 0 12px var(--hot);animation:rise linear infinite}
+.wrap{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 24px 32px;text-align:center}
+.moon{position:relative;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#ffd9ea 60%,#d9a8f0);box-shadow:0 0 30px #ffc1dcaa,0 0 90px #a77bff88;animation:bob 6s ease-in-out infinite;margin-bottom:28px;flex:none}
+.eye{position:absolute;top:56px;width:14px;height:14px;border-radius:50%;background:var(--plum);transition:.5s}
+.eye.l{left:34px}.eye.r{right:34px}
+.mouth{position:absolute;left:53px;top:80px;width:24px;height:12px;border-bottom:4px solid var(--plum);border-radius:0 0 24px 24px}
+.blush{position:absolute;top:74px;width:20px;height:11px;border-radius:50%;background:var(--hot);opacity:.6}
+.sleep .eye{height:8px;width:22px;background:none;border-bottom:4px solid var(--plum);border-radius:0 0 22px 22px}
+.sleep .eye.l{left:30px}.sleep .eye.r{right:30px}
+.z{position:absolute;right:-8px;top:0;font:700 24px Fraunces,serif;color:var(--pink);opacity:0}
+.sleep .z{animation:zzz 3s ease-out infinite}
+.z:nth-of-type(2){animation-delay:1s!important}.z:nth-of-type(3){animation-delay:2s!important}
+.page{display:none;width:100%;max-width:480px;flex-direction:column;align-items:center;gap:20px}
+.page.on{display:flex;animation:enter .8s cubic-bezier(.2,.8,.2,1)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.2;text-shadow:0 0 24px #ff8fc466;text-wrap:balance}
+h1{font-size:clamp(1.9rem,8vw,2.8rem)}
+h1.big{font-size:clamp(2.2rem,10vw,3.4rem);color:var(--pink)}
+p{font-size:1.05rem;line-height:1.7;max-width:38ch}
+#msgs{width:100%;display:flex;flex-direction:column;gap:12px}
+.msg{align-self:flex-start;text-align:left;max-width:88%;padding:13px 18px;border-radius:22px 22px 22px 6px;background:#ffc1dc;color:#1c0b2e;font-size:.98rem;line-height:1.55;box-shadow:0 0 22px #ff8fc455;animation:enter .6s}
+.msg:nth-child(even){align-self:flex-end;border-radius:22px 22px 6px 22px;background:#d8c4ff}
+.letter{font:500 1.4rem/1.65 Fraunces,Georgia,serif;text-wrap:balance}
+button{font:700 1rem Quicksand,system-ui,sans-serif;cursor:pointer;border:0;border-radius:99px;touch-action:manipulation;transition:transform .25s,box-shadow .25s}
+.cta{padding:16px 30px;min-height:54px;color:#1c0b2e;background:linear-gradient(100deg,var(--pink),#c8a8ff);box-shadow:0 0 26px #ff8fc488}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 42px #ff8fc4cc}
+.cta:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#music{position:fixed;z-index:5;top:0;right:14px;margin-top:calc(14px + env(safe-area-inset-top,0px));padding:10px 16px;background:#0009;color:var(--pink);border:1px solid #ffc1dc66;font-size:.85rem}
+.i{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
+.float{filter:drop-shadow(0 0 6px #ff8fc4)}
+.moon{cursor:pointer;margin-bottom:22px!important}
+.moon:focus-visible{outline:3px solid #fff;outline-offset:6px}
+#say{position:relative;max-width:320px;min-height:64px;margin-bottom:20px;padding:11px 17px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#fff4fa;color:#1c0b2e;font-size:.92rem;font-weight:700;line-height:1.45;box-shadow:0 0 24px #a77bff77}
+#say:before{content:"";position:absolute;top:-8px;left:calc(50% - 9px);border:9px solid transparent;border-top:0;border-bottom-color:#fff4fa}
+#say.new{animation:enter .5s}
+.eye{animation:blink 4s infinite}
+.eye:after{content:"";position:absolute;top:2px;left:3px;width:5px;height:5px;border-radius:50%;background:#fff}
+.sleep .eye{animation:none}.sleep .eye:after{display:none}
+.brow{position:absolute;top:42px;width:18px;height:8px;border-top:3px solid var(--plum);border-radius:50%;transition:.3s}
+.brow.l{left:32px}.brow.r{right:32px}
+.talking .brow{animation:brow .7s ease-in-out 3}
+.talking .brow.r{animation-delay:.15s}
+.talking .mouth{height:16px;background:var(--plum);animation:chat .28s ease-in-out 8 alternate}
+.moon .eye.r.wink,.moon:active .eye.r{animation:none;height:4px;margin-top:6px;border-radius:4px}
+.wink:after,.moon:active .eye.r:after{display:none}
+[style*="left:18px"],[style*="right:18px"]{animation:blush 3s ease-in-out infinite}
+.sleep .brow{top:46px}
+.sleep .mouth{left:58px;width:14px;height:14px;border:3px solid var(--plum);border-radius:50%;animation:snore 3s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes brow{50%{transform:translateY(-7px)}}
+@keyframes chat{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes blush{50%{transform:scale(1.3);opacity:.9}}
+@keyframes snore{50%{transform:scale(.5)}}
+.moon.love .eye{animation:none;width:22px;height:20px;margin:-3px -4px;border-radius:0;background:#f0448f;clip-path:polygon(50% 100%,4% 52%,0 26%,12% 4%,32% 0,50% 20%,68% 0,88% 4%,100% 26%,96% 52%)}
+.moon.love .eye:after{display:none}
+.moon.wow .eye{animation:none;transform:scale(1.4)}
+.moon.wow .mouth{left:55px;width:20px;height:22px;border-radius:50%;background:var(--plum)}
+.moon.wow .brow{top:34px}
+.moon.melet .mouth:after{content:"";position:absolute;left:5px;top:100%;width:14px;height:14px;border-radius:0 0 10px 10px;background:#f0448f}
+.moon.melet .eye.l{animation:none;height:4px;margin-top:6px}
+.moon.melet .eye.l:after{display:none}
+.fx{position:fixed;pointer-events:none;z-index:4;color:var(--pink)}
+.shoot{width:110px;height:2px;border-radius:9px;background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 6px var(--pink))}
+.burst{color:var(--hot);position:fixed;z-index:9;pointer-events:none;animation:burst 1.4s ease-out forwards}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.6)}}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(110vw)}}
+@keyframes rise{10%{opacity:.8}to{transform:translateY(-110vh) rotate(220deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes zzz{20%{opacity:1}to{opacity:0;transform:translate(34px,-60px) scale(1.5)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="h" viewBox="0 0 24 24"><path d="M12 21S2 14.500 2 8.200C2 5 4.500 3 7.200 3c2 0 3.800 1.100 4.800 2.800C13 4.100 14.800 3 16.800 3 19.500 3 22 5 22 8.200 22 14.500 12 21 12 21z"/></symbol>
+<symbol id="f" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="4.500"/><circle cx="18.200" cy="10" r="4.500"/><circle cx="15.800" cy="17.300" r="4.500"/><circle cx="8.200" cy="17.300" r="4.500"/><circle cx="5.800" cy="10" r="4.500"/><circle cx="12" cy="12" r="3" fill="#fff4b8"/></symbol>
+<symbol id="m" viewBox="0 0 24 24"><path d="M20 15.500A9 9 0 0 1 8.500 4 9 9 0 1 0 20 15.500z"/></symbol>
+<symbol id="n" viewBox="0 0 24 24"><path d="M9 4l11-2v14.500a3 3 0 1 1-2-2.800V6l-7 1.300V19a3 3 0 1 1-2-2.800z"/></symbol>
+</svg>
+<div id="sky" aria-hidden="true"></div>
+<button id="music" aria-pressed="false"><svg class="i"><use href="#n"/></svg> <span id="ml">Musik: mati</span></button>
+<main class="wrap">
+  <div class="moon" id="moon" role="button" tabindex="0" aria-label="Ketuk bulan">
+    <span class="eye l"></span><span class="eye r"></span><span class="mouth"></span><span class="brow l"></span><span class="brow r"></span>
+    <span class="blush" style="left:18px"></span><span class="blush" style="right:18px"></span>
+    <span class="z">z</span><span class="z">z</span><span class="z">Z</span>
+  </div>
+
+  <div id="say" aria-live="polite"></div>
+
+  <section class="page on">
+    <h1>WOI KAMU!! IYA KAMU YANG LAGI BACA INI <svg class="i"><use href="#h"/></svg></h1>
+    <p>Udah malem, masih aja melek. Emang nungguin siapa? Nungguin gw bilang gutnait?</p>
+    <button class="cta" data-next>Iya nih, terus kenapa?</button>
+  </section>
+
+  <section class="page">
+    <h2>Dengerin dulu, sini</h2>
+    <div id="msgs" aria-live="polite"></div>
+    <button class="cta" id="more">Terus?</button>
+  </section>
+
+  <section class="page">
+    <h2>Serius dikit ya</h2>
+    <p class="letter">Jangan lupa minum air putih, matiin HP, terus istirahat yang cukup. Gw emang suka gangguin lu, tapi gw juga pengen lu sehat.</p>
+    <button class="cta" data-next>Iya, bawel</button>
+  </section>
+
+  <section class="page">
+    <h1 class="big">GUTNAIT MUTIA, MANUSIA PALING BIKIN GW SENYUM SENDIRI <svg class="i"><use href="#h"/></svg></h1>
+    <p>Mimpi indah ya, jangan mimpiin orang lain. Kan udah ada gw, ngapain nyari yang lain? WKWKWK</p>
+    <button class="cta" data-next>Iya, gw tidur sekarang <svg class="i"><use href="#m"/></svg></button>
+  </section>
+
+  <section class="page" aria-live="polite">
+    <h1>Nah gitu dong, anak pinter. Good night yaa <svg class="i"><use href="#h"/></svg></h1>
+    <button class="cta" id="again">Ulang dari awal</button>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s), sky=$('#sky'), rnd=(a,b)=>a+Math.random()*(b-a);
+const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+function add(cls,style,icon){const e=document.createElement('i');e.className=cls;if(icon)e.innerHTML=ic(icon);e.style.cssText=style;sky.appendChild(e)}
+for(let i=0;i<90;i++){const s=rnd(1,3);add('star',`left:${rnd(0,100)}%;top:${rnd(0,85)}%;width:${s}px;height:${s}px;animation-duration:${rnd(2,5)}s;animation-delay:-${rnd(0,5)}s`)}
+[12,38,70].forEach((t,i)=>add('cloud',`top:${t}%;left:0;animation-duration:${50+i*18}s;animation-delay:-${12+i*19}s`));
+for(let i=0;i<16;i++)add('float',`left:${rnd(0,95)}%;font-size:${rnd(12,24)}px;animation-duration:${rnd(10,20)}s;animation-delay:-${rnd(0,20)}s`,['h','f'][i%2]);
+
+function hearts(el){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<28;i++){
+    const h=document.createElement('span'),a=rnd(0,6.28),d=rnd(80,260);
+    h.className='burst';h.innerHTML=ic(i%5===4?'f':'h');
+    h.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:${rnd(14,30)}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-80}px;--r:${rnd(-180,180)}deg;color:${['#ff8fc4','#ffc1dc','#a77bff'][i%3]}`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1500);
+  }
+}
+
+const pages=document.querySelectorAll('.page');let now=0;
+function go(n){
+  pages[now].classList.remove('on');now=n;pages[n].classList.add('on');
+  $('#moon').classList.toggle('sleep',n===4);
+  talk();
+  scrollTo({top:0,behavior:'smooth'});
+  if(n===1){$('#msgs').innerHTML='';count=0;$('#more').textContent='Terus?';say()}
+}
+const lines=[
+"Tidur sana, mata lu juga butuh istirahat, jangan cuma hati lu yang capek mikirin gw.",
+"Jangan begadang terus, gw belum siap kehilangan orang yang bakal gw ganggu tiap hari.",
+"Bulan aja udah tidur, masa lu masih online? Malu sama bulan.",
+"Udah merem sana, besok lanjut cantik lagi.",
+"Kalo mimpiin gw, jangan kaget. Emang gw udah langganan di pikiran lu."];
+let count=0,sfx;
+function pop(){
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  sfx=sfx||new A();sfx.resume();
+  [[520,880,0],[780,1320,.09]].forEach(([a,b,d])=>{
+    const o=sfx.createOscillator(),g=sfx.createGain(),t=sfx.currentTime+d;
+    o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+.08);
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.14);
+    o.connect(g).connect(sfx.destination);o.start(t);o.stop(t+.15);
+  });
+}
+function say(){
+  pop();
+  const m=document.createElement('div');m.className='msg';m.textContent=lines[count++];$('#msgs').appendChild(m);
+  if(count===lines.length)$('#more').textContent='Lanjut, ada lagi?';
+  if(count>1)setTimeout(()=>$('#more').scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{hearts(b);go(now+1)});
+$('#more').onclick=e=>{hearts(e.currentTarget);count<lines.length?say():go(2)};
+$('#again').onclick=e=>{hearts(e.currentTarget);go(0)};
+
+// Gombalan tengil dari bulan
+const moonLines=[
+"Psst, ketuk gw dong. Jangan cuma diliatin, ntar naksir.",
+"Gw bulan, tapi yang bikin malam gw terang malah lu. Norak ya? Biarin.",
+"Lu melek terus gara-gara kangen gw apa gara-gara scroll? Jujur.",
+"Bintang gw banyak, tapi yang ngeyel disuruh tidur cuma lu.",
+"Cantik sih, sayang jam tidurnya berantakan.",
+"Sana merem. Ketemuan di mimpi aja, gw yang traktir.",
+"Jangan senyum-senyum gitu, gw jadi salah orbit.",
+"Gw jaga malam, lu jaga hati. Jangan dikasih ke yang lain."];
+const sleepLines=["Zzz... cantik... jangan rebut selimut gw...","Zzz... iya, gw juga kangen... eh, lu denger ya?","Zzz... udah merem belum? Jangan ngintip."];
+let line=0,auto,face,winker;
+function talk(){
+  const list=$('#moon').classList.contains('sleep')?sleepLines:moonLines,b=$('#say');
+  line=(line+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+  b.textContent=list[line];
+  b.classList.remove('new');void b.offsetWidth;b.classList.add('new');
+  clearInterval(auto);auto=setInterval(talk,7000);
+  const m=$('#moon');m.classList.remove('talking');void m.offsetWidth;
+  if(!m.classList.contains('sleep'))m.classList.add('talking');
+  clearTimeout(face);face=setTimeout(()=>m.classList.remove('talking'),2300);
+}
+function poke(){
+  talk();pop();hearts($('#moon'));
+  if($('#moon').classList.contains('sleep'))return;
+  const e=$('.eye.r');e.classList.add('wink');
+  clearTimeout(winker);winker=setTimeout(()=>e.classList.remove('wink'),900);
+}
+$('#moon').onclick=poke;
+$('#moon').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}};
+talk();
+
+// Animasi acak
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function fx(cls,html,css,frames,ms){
+  const e=document.createElement('span');e.className='fx '+cls;e.innerHTML=html;e.style.cssText=css;
+  document.body.appendChild(e);e.animate(frames,{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove();
+}
+function every(min,max,fn){setTimeout(()=>{if(!document.hidden&&!calm)fn();every(min,max,fn)},rnd(min,max))}
+every(1800,5000,()=>fx('shoot','',`left:${rnd(-10,60)}%;top:${rnd(3,45)}%`,[{transform:'rotate(24deg) translateX(0)',opacity:0},{opacity:1,offset:.2},{transform:'rotate(24deg) translateX(320px)',opacity:0}],rnd(900,1500)));
+every(3500,7000,()=>{
+  const m=$('#moon');if(m.classList.contains('sleep'))return;
+  const face=pick(['love','wow','melet']);m.classList.remove('love','wow','melet');m.classList.add(face);
+  setTimeout(()=>m.classList.remove(face),1800);
+  m.animate(pick([
+    [{transform:'rotate(0)'},{transform:'rotate(360deg)'}],
+    [{transform:'translateY(0)'},{transform:'translateY(-30px) scale(.92,1.1)'},{transform:'translateY(0) scale(1.15,.85)'},{transform:'none'}],
+    [{transform:'rotate(0)'},{transform:'rotate(-18deg)'},{transform:'rotate(16deg)'},{transform:'rotate(-10deg)'},{transform:'rotate(0)'}]
+  ]),{duration:1000,easing:'ease-in-out'});
+});
+every(4000,8000,()=>{
+  const x=rnd(8,85);
+  for(let i=0;i<5;i++)fx('',ic(pick(['h','h','f','n'])),`left:${x+rnd(-8,8)}%;top:100%;font-size:${rnd(16,34)}px;color:${pick(['#ff8fc4','#ffc1dc','#a77bff'])}`,[{transform:'none',opacity:1},{transform:`translate(${rnd(-70,70)}px,${-rnd(50,95)}vh) rotate(${rnd(-90,90)}deg)`,opacity:0}],rnd(2500,4500));
+});
+addEventListener('pointerdown',e=>{
+  if(calm||e.target.closest('button,#moon'))return;
+  for(let i=0;i<7;i++)fx('',ic(pick(['h','f'])),`left:${e.clientX}px;top:${e.clientY}px;font-size:${rnd(10,20)}px`,[{transform:'none',opacity:1},{transform:`translate(${rnd(-60,60)}px,${rnd(-70,50)}px)`,opacity:0}],800);
+});
+
+// Musik kotak lagu orisinal, dibuat langsung oleh browser
+let ctx,out,timer,step=0,playing=false;
+const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]];
+function note(midi,dur,vol){
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+  o.type='sine';o.frequency.value=440*2**((midi-69)/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(out);o.start(t);o.stop(t+dur);
+}
+function tick(){
+  const c=chords[Math.floor(step/8)%4],i=[0,1,2,3,2,1,2,1][step%8];
+  note(c[i]+12,1.6,.12);
+  if(step%8===0)c.slice(0,3).forEach(n=>note(n-12,4,.05));
+  step++;
+}
+$('#music').onclick=e=>{
+  const b=e.currentTarget;hearts(b);playing=!playing;
+  clearInterval(timer);
+  if(playing){
+    const A=window.AudioContext||window.webkitAudioContext;
+    if(navigator.audioSession)navigator.audioSession.type='playback';
+    ctx=new A();out=ctx.destination;ctx.resume();step=0;tick();timer=setInterval(tick,450);
+  }else ctx.close();
+  $('#ml').textContent=playing?'Musik: nyala':'Musik: mati';b.setAttribute('aria-pressed',playing);
+};
+</script>
+</body>
+</html>
